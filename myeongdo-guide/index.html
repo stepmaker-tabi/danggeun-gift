@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<title>명도 문자메시지 생성기 사용법</title>
+<meta name="description" content="경매 점유자에게 보낼 문자를 만드는 순서와 상황별 단계를 정리했어요."><meta name="robots" content="noindex"><meta property="og:title" content="명도 문자메시지 생성기 사용법"><meta property="og:description" content="경매 점유자에게 보낼 문자를 만드는 순서와 상황별 단계를 정리했어요.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+/* 당근자판기 디자인 토큰 (variables.css와 같은 이름과 값). 라이트 전용. HEX는 여기에만 둔다. */
+:root{color-scheme:light;--carrot-primary:#FF4D00;--carrot-primary-pressed:#FF7224;--carrot-ink-text:#C24A00;--carrot-soft:#FFEADD;--carrot-subtle:#FFF2EC;--carrot-line:#FFC8A6;--on-primary:#FFFFFF;
+--background:#F2F3F6;--surface:#FFFFFF;--surface-subtle:#F7F8FA;--border-subtle:#EAEBEE;--border-strong:#D1D3D8;--text-primary:#212124;--text-secondary:#4D5159;--text-muted:#868B94;--text-disabled:#ADB1BA;--header-bg:#212124;--inverse:#1A1C20;
+--danger:#E8174F;--danger-bg:#FFE1E6;--success:#0A8F94;--success-bg:#E0F5F5;--info:#0A84D6;--info-bg:#E6F6FD;--info-badge:#D6EEFC;--info-line:#9FD3F5;
+--font-sans:"Inter","Pretendard Variable","Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+--ring:inset 0 0 0 1px var(--border-strong);--ring-hover:inset 0 0 0 1px var(--text-muted);--ring-focus:inset 0 0 0 1.5px var(--text-primary);--ring-error:inset 0 0 0 1.5px var(--danger);
+--shadow-float:0 5px 10px rgba(0,0,0,.05),0 15px 25px rgba(0,0,0,.07);--focus-ring:0 0 0 2px var(--surface),0 0 0 4px var(--text-primary);
+--ease:cubic-bezier(.4,0,.2,1);--t:background-color .15s var(--ease),box-shadow .15s var(--ease),color .15s var(--ease),transform .15s var(--ease);--gutter:32px;--pad:28px}
+@media(max-width:1199px){:root{--gutter:24px}}@media(max-width:767px){:root{--gutter:16px;--pad:20px}}
+*,*::before,*::after{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:96px;-webkit-text-size-adjust:100%}*{scrollbar-width:thin;scrollbar-color:var(--border-strong) transparent}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:var(--background);color:var(--text-primary);font:400 16px/1.75 var(--font-sans);letter-spacing:-.02em;word-break:keep-all;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3,p,ul{margin:0;padding:0}ul{list-style:none}
+button,input,textarea{font:inherit;letter-spacing:inherit;color:inherit}[hidden]{display:none!important}
+.i{width:20px;height:20px;fill:currentColor;flex:none}
+.b{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:8px 20px;border:0;border-radius:12px;font-size:16px;font-weight:600;line-height:1.4;cursor:pointer;background:var(--surface);box-shadow:var(--ring);transition:var(--t)}
+.b:hover{background:var(--surface-subtle)}.b:active{background:var(--border-subtle);transform:scale(.98)}
+.b.pri{background:var(--carrot-primary);color:var(--on-primary);font-weight:700;box-shadow:none}.b.pri:hover,.b.pri:active{background:var(--carrot-primary-pressed)}
+.b.blk{background:var(--inverse);color:var(--on-primary);box-shadow:none}.b.blk:hover{background:var(--text-secondary)}
+.b.sm{min-height:44px;padding:8px 16px;font-size:14px}
+.b:disabled{background:var(--border-subtle);color:var(--text-disabled);box-shadow:none;cursor:not-allowed;transform:none}
+.lnk{border:0;background:none;padding:0 4px;min-height:44px;font-size:13px;color:var(--text-secondary);text-decoration:underline;text-underline-offset:3px;cursor:pointer}.lnk:hover{color:var(--text-primary)}
+.f{display:block;width:100%;min-height:52px;padding:12px 16px;border:0;border-radius:12px;background:var(--surface);box-shadow:var(--ring);transition:var(--t);line-height:1.6}
+.f:hover{box-shadow:var(--ring-hover)}.f:focus{outline:0;box-shadow:var(--ring-focus)}textarea.f{resize:vertical}.f::placeholder{color:var(--text-muted);opacity:1}
+:focus-visible{outline:0;box-shadow:var(--focus-ring)}
+.help{font-size:13px;line-height:1.6;color:var(--text-secondary);margin-top:8px}.err{font-size:13px;line-height:1.6;color:var(--danger);margin-top:8px}
+.bdg{display:inline-flex;align-items:center;min-height:26px;padding:0 10px;border-radius:6px;font-size:13px;font-weight:600;line-height:1.4;background:var(--background);color:var(--text-secondary)}
+.bdg.info{background:var(--info-badge);color:var(--info)}.bdg.ok{background:var(--success-bg);color:var(--success)}.bdg.chk{background:var(--carrot-soft);color:var(--carrot-ink-text)}
+.card{background:var(--surface);border-radius:14px;box-shadow:var(--ring);padding:var(--pad)}
+@keyframes up{from{opacity:0;transform:translateY(16px)}}.up{animation:up .25s cubic-bezier(0,0,.2,1) backwards}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="carrot" viewBox="0 0 256 256"><path d="M232,80H199.44a64,64,0,0,1-10.19,77.26c-8.52,8.69-19.61,16.92-31.85,24.51a4,4,0,0,1-4.91-.59l-34.84-34.84a8,8,0,0,0-11.49.18,8.23,8.23,0,0,0,.41,11.38l29.88,29.88a4,4,0,0,1-1,6.39C95.74,214.79,53,228.54,46.78,230.48a16,16,0,0,1-21.26-21.26c2.73-8.71,29-90.27,64.86-133.35a4,4,0,0,1,5.9-.26l42.05,42.06a8,8,0,0,0,11.71-.43,8.19,8.19,0,0,0-.6-11.1L108.08,64.78a4,4,0,0,1,.63-6.18,64,64,0,0,1,67.28-2V24a8,8,0,0,1,8.54-8A8.18,8.18,0,0,1,192,24.28V52.69l26.34-26.35a8,8,0,0,1,11.32,11.32L203.31,64h28.41A8.18,8.18,0,0,1,240,71.47,8,8,0,0,1,232,80Z"/></symbol><symbol id="down" viewBox="0 0 256 256"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></symbol><symbol id="up" viewBox="0 0 256 256"><path d="M213.66,165.66a8,8,0,0,1-11.32,0L128,91.31,53.66,165.66a8,8,0,0,1-11.32-11.32l80-80a8,8,0,0,1,11.32,0l80,80A8,8,0,0,1,213.66,165.66Z"/></symbol></svg>
+<style>
+header{position:sticky;top:0;z-index:5;height:64px;flex:none;background:var(--header-bg);color:var(--on-primary)}
+.w{width:100%;max-width:1160px;margin-inline:auto;padding-inline:var(--gutter)}
+header .w{height:100%;display:flex;align-items:center;gap:8px;font-size:18px;font-weight:700}
+.logo{width:22px;height:22px;border-radius:6px;background:var(--carrot-primary);display:grid;place-items:center}.logo svg{width:14px;height:14px}
+main{flex:1;padding-block:64px}@media(max-width:767px){main{padding-block:32px 48px}}
+.cat{font-size:14px;font-weight:600;color:var(--carrot-ink-text)}h1{font-size:32px;line-height:1.4}.lead{color:var(--text-secondary);max-width:44em}
+a.b{text-decoration:none;color:inherit}a.b.pri{color:var(--on-primary)}
+nav{display:flex;gap:8px;overflow-x:auto;padding:4px;margin:28px -4px}nav a{flex:none;display:flex;align-items:center;min-height:44px;padding:0 16px;border-radius:9999px;background:var(--surface);box-shadow:var(--ring);font-size:14px;font-weight:600;color:inherit;text-decoration:none;transition:var(--t)}nav a:hover{background:var(--border-subtle)}
+section{margin-top:48px}h2{font-size:24px;line-height:1.4;margin-bottom:8px}h2+p{color:var(--text-secondary);margin-bottom:20px;max-width:44em}h3{font-size:18px;line-height:1.5}
+</style>
+<header><div class="w"><span class="logo"><svg class="i" aria-hidden="true"><use href="#carrot"/></svg></span>당근자판기</div></header>
+<main class="w" id="top">
+<p class="cat">매물 · 경매 검토</p><h1>명도 문자메시지 생성기 사용법</h1>
+<p class="lead">질문에 답하고, 문자를 만들고, 확인해서 보내면 끝이에요. 처음이라면 아래 순서대로 따라 해 보세요.</p>
+<nav aria-label="목차"><a href="#prep">준비물</a><a href="#steps">사용 순서</a><a href="#stage">문자 단계</a><a href="#versions">세 가지 버전</a><a href="#reply">답장이 왔을 때</a><a href="#check">보내기 전 확인</a><a href="#faq">자주 묻는 질문</a></nav>
+
+<style>
+.prep{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr));gap:20px 28px}.prep b,.li b{display:block;font-weight:700}.prep li,.li li{font-size:15px;line-height:1.6;color:var(--text-secondary)}.prep b,.li b{color:var(--text-primary)}
+</style>
+<section id="prep" style="margin-top:20px"><h2>시작하기 전에 준비하세요</h2><p>네 가지를 옆에 두면 중간에 멈추지 않고 끝낼 수 있어요.</p>
+<ul class="card prep"><li><b>매각물건명세서</b>누가 살고 있는지, 임차인이라면 전입일이 언제인지 봐요.</li><li><b>잔금 납부일</b>인도명령 신청기한을 계산할 때 써요. 아직 안 냈어도 만들 수 있어요.</li><li><b>점유자가 보낸 문자</b>받은 문자가 있으면 고치지 말고 그대로 복사해 두세요.</li><li><b>이사 요청일과 이사비</b>어디까지 양보할지 먼저 정해두면 답장이 와도 흔들리지 않아요.</li></ul></section>
+
+<style>
+.st{display:grid;gap:20px}.st>li{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}@media(min-width:860px){.st>li{grid-template-columns:minmax(0,1fr) 400px;gap:28px 48px}}
+.no{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:8px;background:var(--text-primary);color:var(--on-primary);font-size:14px;font-weight:700;margin-bottom:12px}
+.st p{margin-top:8px;color:var(--text-secondary)}.st img{max-height:none;display:block;width:100%;max-width:400px;height:auto;margin-inline:auto;border-radius:12px;box-shadow:0 0 0 1px var(--border-strong)}
+.im{display:grid;gap:12px;align-content:start}.im span{font-size:13px;color:var(--text-secondary);max-width:400px;width:100%;margin-inline:auto}
+.li{display:grid;gap:12px;margin-top:16px}.bl{display:grid;gap:12px;margin-top:20px}.bl li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:4px 12px;align-items:start;font-size:15px;line-height:1.6;color:var(--text-secondary)}.bl .bdg{justify-self:start}@media(max-width:480px){.bl li{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="steps"><h2>사용 순서</h2><p>화면을 먼저 익히고 싶다면 입력 칸 위쪽의 “예시로 채우기”를 눌러 가상의 사례로 연습해 보세요.</p>
+<ol class="st" style="list-style:none;margin:0;padding:0">
+<li class="card"><div><span class="no">1</span><h3>질문에 답해요</h3><p>누가 살고 있는지, 지금 어떤 상황인지, 어떤 문자를 받았는지 차례로 골라요. 1번부터 5번까지와 잔금 납부 여부는 꼭 답해야 해요.</p>
+<ul class="li"><li><b>날짜와 이사비는 아는 만큼만</b>비워둔 항목은 문자에 ○로 표시되니 나중에 채워도 돼요.</li><li><b>주황색 안내가 뜨면 멈추고 읽기</b>단계를 건너뛰었거나 신청기한이 가까울 때 알려줘요.</li><li><b>내 말투로 쓰고 싶다면</b>8번에 평소 보내던 문자를 100자 이상 붙여넣으세요. 말투와 글자 수를 맞춰요.</li></ul></div>
+<div class="im"><img src="step-1.webp" width="819" height="832" alt="점유자 유형에서 전 소유자, 상황에서 퇴거 요청 후 거절을 고른 화면"></div></li>
+<li class="card"><div><span class="no">2</span><h3>문자를 만들어요</h3><p>전송에 동의하고 “문자 만들기”를 누르세요. 1분 정도 기다리면 강도가 다른 문자 3개가 나와요.</p>
+<ul class="li"><li><b>답하지 않은 질문이 있으면</b>그 자리로 이동해서 무엇을 골라야 하는지 알려줘요.</li><li><b>조건을 바꿨다면</b>버튼을 다시 눌러야 문자에 반영돼요.</li></ul></div>
+<div class="im"><img src="step-2.webp" width="819" height="284" loading="lazy" alt="전송 동의 칸을 선택했고 아래에 주황색 문자 만들기 버튼이 있는 화면"></div></li>
+<li class="card"><div><span class="no">3</span><h3>확인하고 복사해요</h3><p>문자 아래 표시를 먼저 보세요. 주황색 표시가 있으면 고친 뒤에 보내는 게 좋아요.</p>
+<ul class="bl"><li><span class="bdg ok">분량 맞음</span>고른 글자 수에 맞게 나왔어요.</li><li><span class="bdg ok">협의 문구 있음</span>이사 날짜, 관리비, 도어락 비밀번호를 정리하는 문장이 들어 있어요.</li><li><span class="bdg chk">○ 채울 곳 2군데</span>빈칸이 남았어요. 문자 칸을 눌러 직접 채우세요.</li><li><span class="bdg chk">확인할 표현</span>오해를 살 수 있는 말이 있어요. 빼거나 바꾸세요.</li><li><span class="bdg chk">길어서 나뉘어 갈 수 있음</span>문자가 여러 통으로 나뉠 수 있어요. 카카오톡으로 보내거나 줄이세요.</li></ul>
+<p>날짜와 금액을 다시 읽어본 다음 “문자 복사하기”를 눌러 문자 앱에 붙여넣으세요.</p></div>
+<div class="im"><img src="step-3.webp" width="888" height="1636" loading="lazy" alt="기본 버전 문자 아래에 분량 맞음, 협의 문구 있음 표시와 복사 버튼이 있는 화면"><span>문자 내용은 가상의 예시예요.</span></div></li>
+</ol></section>
+
+<style>
+table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.6}.tb{padding:0;overflow:hidden}th{text-align:left;font-size:13px;font-weight:600;color:var(--text-secondary);padding:12px 20px}td{padding:16px 20px;border-top:1px solid var(--border-subtle);vertical-align:top}td:nth-child(2){font-weight:700;white-space:nowrap}
+@media(max-width:767px){thead{position:absolute;clip-path:inset(50%)}tr{display:grid;gap:4px;padding:16px 20px}tr+tr{border-top:1px solid var(--border-subtle)}td{border:0;padding:0;display:grid;grid-template-columns:84px minmax(0,1fr);gap:8px}td::before{content:attr(data-l);font-size:13px;font-weight:600;line-height:24px;color:var(--text-secondary)}}
+</style>
+<section id="stage"><h2>상황에 맞는 문자 단계</h2><p>처음부터 세게 보내면 되돌리기 어려워요. 답장을 보면서 한 번에 한 단계씩만 올리세요.</p>
+<div class="card tb"><table><thead><tr><th>지금 상황</th><th>고를 단계</th><th>문자 내용</th><th>다음 단계로 올리는 때</th></tr></thead><tbody>
+<tr><td data-l="지금 상황"><span>첫 연락</span></td><td data-l="고를 단계">초기 안내</td><td data-l="문자 내용">낙찰 사실과 앞으로의 일정을 처음 알려요.</td><td data-l="올리는 때">답장이 왔는데 이사를 거절하거나, 답장 기한이 지나도 답이 없을 때</td></tr><tr><td data-l="지금 상황"><span>퇴거 요청 후 거절<br>무응답 지속</span></td><td data-l="고를 단계">협상</td><td data-l="문자 내용">이사 날짜와 이사비를 조건으로 제시해요.</td><td data-l="올리는 때">제안한 기한이 지났거나, 욕설과 억지 주장이 이어질 때</td></tr><tr><td data-l="지금 상황"><span>욕설·억지 주장 중</span></td><td data-l="고를 단계">압박</td><td data-l="문자 내용">인도명령과 강제집행이 어떤 순서로 이어지는지 알려요.</td><td data-l="올리는 때">인도명령 결정을 받았는데도 이사하지 않을 때</td></tr><tr><td data-l="지금 상황"><span>강제집행 접수 직전</span></td><td data-l="고를 단계">최종 통보</td><td data-l="문자 내용">마지막 기한과 그 뒤에 진행될 절차를 알려요.</td><td data-l="올리는 때">더 올릴 단계는 없어요. 문자 대신 법원 절차로 진행하세요.</td></tr>
+</tbody></table></div></section>
+
+<style>.v3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px}.v3 p{margin-top:8px;font-size:15px;line-height:1.6;color:var(--text-secondary)}.v3 .bdg{margin-top:16px}</style>
+<section id="versions"><h2>세 가지 버전 중에 고르기</h2><p>같은 내용을 말투와 강도만 다르게 쓴 문자예요. 셋 다 보내지 말고 하나만 골라 보내세요.</p>
+<div class="v3"><div class="card"><h3>기본 버전</h3><p>사실과 일정을 담담하게 전해요. 고민된다면 이 버전부터 보내세요.</p><span class="bdg">대부분의 상황</span></div><div class="card"><h3>약한 버전</h3><p>기본과 같은 분량이고 말투만 부드러워요. 상대가 사정을 이야기했거나 대화가 이어질 것 같을 때 좋아요.</p><span class="bdg">대화가 될 때</span></div><div class="card"><h3>더 강한 버전</h3><p>인도명령과 강제집행 순서를 더 자세히 설명해요. 기본 버전을 보낸 뒤에도 거절이 이어질 때 쓰세요.</p><span class="bdg">거절이 이어질 때</span></div></div></section>
+
+<style>.rp{counter-reset:r;display:grid;gap:16px}.rp li{counter-increment:r;display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;font-size:16px;line-height:1.6}.rp li::before{content:counter(r);display:grid;place-items:center;width:28px;height:28px;border-radius:8px;box-shadow:var(--ring);font-size:14px;font-weight:700}.rp span{display:block;font-size:15px;color:var(--text-secondary)}</style>
+<section id="reply"><h2>답장이 왔을 때</h2><p>답장을 반영해 다시 만들면 상대가 한 말에 맞춰 답하는 문자가 나와요.</p>
+<ol class="card rp" style="list-style:none;margin:0"><li><div>받은 답장을 3번 칸에 그대로 붙여넣어요.<span>욕설이 섞여 있어도 고치지 마세요. 감정은 빼고 답하도록 만들어져 있어요.</span></div></li><li><div>2번에서 지금 상황을 다시 골라요.<span>거절했다면 “퇴거 요청 후 거절”, 욕설이 왔다면 “욕설·억지 주장 중”이에요.</span></div></li><li><div>5번에서 단계를 정해요.<span>협의할 뜻이 보이면 그대로 두고, 거절이 이어지면 한 단계만 올리세요.</span></div></li><li><div>다시 만들어서 보내요.<span>날짜가 정해졌다면 이사 요청일도 함께 바꿔 주세요.</span></div></li></ol></section>
+
+<style>.ck{display:flex;gap:10px;align-items:center;min-height:48px;font-size:15px;cursor:pointer}
+.ck input{appearance:none;flex:none;margin:0;width:22px;height:22px;border-radius:6px;box-shadow:inset 0 0 0 1.5px var(--border-strong);background:var(--surface);cursor:pointer}
+.ck input:checked{box-shadow:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256' fill='white'%3E%3Cpath d='M232.49,80.49l-128,128a12,12,0,0,1-17,0l-56-56a12,12,0,1,1,17-17L96,183,215.51,63.51a12,12,0,0,1,17,17Z'/%3E%3C/svg%3E") center/16px no-repeat var(--carrot-primary)}
+.ck input:focus-visible{box-shadow:var(--focus-ring)}
+.ckl{display:grid;gap:4px}.ckl .ck{align-items:flex-start;padding:12px 0;line-height:1.6}.ckl .ck input{margin-top:1px}.ckl .ck:has(:checked){color:var(--text-secondary)}</style>
+<section id="check"><h2>보내기 전에 확인하세요</h2><p>보낸 문자는 나중에 자료로 남아요. 하나씩 눌러 확인해 보세요.</p>
+<div class="card ckl"><label class="ck"><input type="checkbox" id="k1">이름, 주소, 날짜, 금액이 모두 맞고 ○가 남아 있지 않아요.</label><label class="ck"><input type="checkbox" id="k2">인도명령 신청, 결정, 집행 접수는 실제로 한 것만 적혀 있어요.</label><label class="ck"><input type="checkbox" id="k3">상대가 대항력 있는 임차인인지 확인했어요.</label><label class="ck"><input type="checkbox" id="k4">단전·단수, 도어락 교체, 짐 반출을 직접 하겠다는 말이 없어요.</label><label class="ck"><input type="checkbox" id="k5">답장 기한이 지나기 전에 또 보내는 문자가 아니에요.</label><label class="ck"><input type="checkbox" id="k6">인도명령 신청기한(잔금 납부일부터 6개월)을 따로 적어뒀어요.</label></div>
+<p class="help">보낸 뒤에는 날짜와 시간이 보이게 화면을 캡처해 두세요. 연락하지 말라는 답을 받았다면 문자를 더 보내지 말고 법원 절차나 내용증명으로 옮기세요.</p></section>
+
+<style>.fq{padding-block:8px}details+details{border-top:1px solid var(--border-subtle)}summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;padding:12px 0;font-weight:600;line-height:1.5;cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}summary .i{width:16px;height:16px;transition:var(--t)}[open] summary .i{transform:rotate(180deg)}details p{padding:0 28px 20px 0;font-size:15px;line-height:1.7;color:var(--text-secondary)}
+.end{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;margin-top:48px}.end p{font-size:14px;line-height:1.6;color:var(--text-secondary);max-width:46em}
+footer{flex:none;background:var(--border-subtle);border-top:1px solid var(--border-strong);padding-block:16px}@media(max-width:767px){footer{padding-block:8px}}footer .w{display:flex;justify-content:flex-end}footer a{display:flex;align-items:center;gap:4px;min-height:44px;padding:0 4px;font-size:13px;font-weight:600;color:var(--text-secondary);text-decoration:none}footer a:hover{color:var(--text-primary)}footer .i{width:14px;height:14px}</style>
+<section id="faq"><h2>자주 묻는 질문</h2><div class="card fq" style="margin-top:20px"><details open><summary>“최종 통보”를 고를 수 없어요<svg class="i" aria-hidden="true"><use href="#down"/></svg></summary><p>잔금을 아직 내지 않았거나 대항력 있는 임차인이라면 고를 수 없어요. 두 경우 모두 강제집행을 알리는 문자를 보낼 상황이 아니에요.</p></details><details><summary>대항력이 있는지 모르겠어요<svg class="i" aria-hidden="true"><use href="#down"/></svg></summary><p>매각물건명세서에서 임차인의 전입일이 말소기준권리보다 빠른지 보세요. 판단이 어려우면 “모르겠음”을 고르고 초기 안내 문자까지만 보내세요. 그다음은 전문가에게 확인한 뒤에 진행하는 게 안전해요.</p></details><details><summary>문자에 ○가 남아 있어요<svg class="i" aria-hidden="true"><use href="#down"/></svg></summary><p>입력하지 않은 날짜나 이름 자리예요. 문자 칸을 눌러 직접 채우거나, 입력 칸을 채우고 다시 만드세요.</p></details><details><summary>일부 문장만 바꾸고 싶어요<svg class="i" aria-hidden="true"><use href="#down"/></svg></summary><p>문자 칸을 눌러 직접 고치면 돼요. “고쳐 쓰기” 칸에 “이사비 문장 빼줘”처럼 적어서 맡길 수도 있어요.</p></details><details><summary>만든 문자가 사라졌어요<svg class="i" aria-hidden="true"><use href="#down"/></svg></summary><p>만든 문자는 저장되지 않아요. 페이지를 닫거나 새로고침하기 전에 복사해 두세요. 입력한 조건은 같은 탭에서 새로고침해도 남아 있어요.</p></details><details><summary>잠시 후 다시 눌러 달라고 나와요<svg class="i" aria-hidden="true"><use href="#down"/></svg></summary><p>짧은 시간에 여러 번 만들었거나 이용자가 몰린 상태예요. 강의장처럼 같은 와이파이를 함께 쓰면 횟수도 합쳐져요.</p></details><details><summary>입력한 내용은 어디로 가나요?<svg class="i" aria-hidden="true"><use href="#down"/></svg></summary><p>문자를 쓰기 위해 AI 서비스로 전송돼요. 주민등록번호나 계좌번호는 넣지 마세요. 문자를 쓰는 데 필요하지 않아요.</p></details></div></section>
+<div class="end"><p>AI가 쓴 문자는 참고용이며 법률 자문이 아니에요. 임차권이나 유치권을 다투는 상대라면 보내기 전에 변호사나 법무사에게 확인받으세요.</p></div>
+</main>
+<footer><div class="w"><a href="#top">TOP<svg class="i" aria-hidden="true"><use href="#up"/></svg></a></div></footer>
+</body></html>
